@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import com.college.hospital.entity.Bill;
+import com.college.hospital.entity.Appointment;
 import com.college.hospital.service.BillService;
 import com.college.hospital.service.AppointmentService;
 
@@ -61,9 +62,14 @@ public class BillController {
             return "redirect:/";
         }
 
-        bill.setAppointment(
-            appointmentService.getAppointmentById(appointmentId)
-        );
+        Appointment appointment =
+            appointmentService.getAppointmentById(appointmentId);
+
+        if (appointment == null) {
+            return "redirect:/bills/add";
+        }
+
+        bill.setAppointment(appointment);
 
         if (bill.getBillId() == 0) {
             billService.saveBill(bill);
