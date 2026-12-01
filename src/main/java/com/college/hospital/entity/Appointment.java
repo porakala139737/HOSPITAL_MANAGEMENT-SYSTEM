@@ -3,6 +3,7 @@ package com.college.hospital.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import org.springframework.format.annotation.DateTimeFormat;
 
 @Entity
 @Table(name = "appointments")
@@ -22,8 +23,10 @@ public class Appointment {
     private Doctor doctor;
 
     @Column(name = "appointment_date")
+    @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime appointmentDate;
 
+    @Column(name = "status")
     private String status = "Scheduled";
 
     public Appointment() {
