@@ -12,10 +12,19 @@ public class Patient {
     @Column(name = "patient_id")
     private int patientId;
 
+    @Column(name = "name", nullable = false)
     private String name;
+
+    @Column(name = "age")
     private int age;
+
+    @Column(name = "gender")
     private String gender;
+
+    @Column(name = "phone")
     private String phone;
+
+    @Column(name = "address")
     private String address;
 
     public Patient() {
