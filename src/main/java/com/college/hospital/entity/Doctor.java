@@ -12,9 +12,16 @@ public class Doctor {
     @Column(name = "doctor_id")
     private int doctorId;
 
+    @Column(name = "name", nullable = false)
     private String name;
+
+    @Column(name = "specialization")
     private String specialization;
+
+    @Column(name = "phone")
     private String phone;
+
+    @Column(name = "email")
     private String email;
 
     public Doctor() {
